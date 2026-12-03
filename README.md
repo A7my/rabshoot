@@ -23,6 +23,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/A7my/rabshoot/releases/latest"><img src="https://img.shields.io/github/v/release/A7my/rabshoot?label=latest%20version" alt="Latest version"></a>
+  <br><sub>The download buttons always give you the latest version.</sub>
+</p>
+
+<p align="center">
   <img src="docs/images/dashboard.png" width="860" alt="RabShoot dashboard">
 </p>
 
@@ -104,6 +109,22 @@ Good to know:
 - **Several reports**: e.g. one per team, each with its own sender, recipients, sources and time.
 - **History** keeps every run with the exact email that was sent; failed runs can be re-sent.
 - **English and Arabic** interface (right-to-left supported).
+- **Email templates**: pick the look of each report (see below).
+
+### Email templates
+
+In a report's **Report** tab, view the templates and choose one:
+
+| Template | Look |
+|---|---|
+| **Classic** | Dark header with colored summary numbers (the default) |
+| **Modern** | Light header with solid colored cards |
+| **No numbers** | Classic look without the summary numbers on top (projects, commits, merged, messages) |
+| **Blank** | No colors and no logo, simple and organized |
+
+<p align="center">
+  <img src="docs/images/templates.png" width="860" alt="Choosing an email template">
+</p>
 
 Full guide: [English](docs/user-guide.md) · [Arabic](docs/user-guide.ar.md)
 

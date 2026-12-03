@@ -148,6 +148,7 @@ export function newProfile(timezone: string): Profile {
       max_diff_chars_per_project: 20000, max_items_per_section: 50,
       sections: { code_changes: true, commits: false, merge_requests: true, issues: true, slack: true },
       branding: true,
+      template: "classic",
     },
   };
 }

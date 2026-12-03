@@ -14,6 +14,7 @@ from .mail import imap
 from .mail.providers import PROVIDERS, guess_provider
 from .models import Connection, ConnectionType, Profile, Settings, profile_problems
 from .render import render as render_report
+from .render import template_samples
 from .scheduler import Scheduler
 from .secrets_store import store as secret_store
 from .sources import slack as slack_source
@@ -340,6 +341,10 @@ def create_app(token: str, scheduler: Scheduler | None = None) -> FastAPI:
         get_prof(profile_id)
         storage.delete_profile(profile_id)
         return {"ok": True}
+
+    @app.get("/email-templates", dependencies=guarded)
+    def email_templates(title: str = "", branding: bool = True):
+        return template_samples(title, branding)
 
     @app.post("/profiles/{profile_id}/preview", dependencies=guarded)
     def preview(profile_id: str, body: RunIn | None = None):

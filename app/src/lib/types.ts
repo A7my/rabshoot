@@ -79,6 +79,14 @@ export interface ReportOptions {
   max_items_per_section: number;
   sections: Sections;
   branding: boolean;
+  template: TemplateId;
+}
+
+export type TemplateId = "classic" | "modern" | "focus" | "blank";
+
+export interface EmailTemplate {
+  id: TemplateId;
+  html: string;
 }
 
 export interface Profile {

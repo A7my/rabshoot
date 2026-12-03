@@ -158,7 +158,6 @@ improve their models; read [docs/privacy.md](docs/privacy.md) before using a fre
 | `app/src-tauri/` | Tauri 2 shell (Rust): starts the engine sidecar, tray, autostart, single instance, notifications |
 | `packaging/` | PyInstaller spec for the engine sidecar, Docker build for the Linux `.deb` |
 | `scripts/` | Engine build, Linux `.deb` build, icons, screenshots, dev helpers |
-| `daily_report/` | The original command-line prototype (`cp config.example.yaml config.yaml` to try it) |
 
 ### Run it locally
 

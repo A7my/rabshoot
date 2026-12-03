@@ -7,8 +7,9 @@ from functools import lru_cache
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup, escape
 
-from .models import Profile
+from .models import ConversationRef, Profile, ReportOptions, SlackSelection
 from .paths import resource_path
+from .themes import TEMPLATE_IDS, sample_data, theme
 from .window import DayWindow
 
 LOGO_CID = "rabshoot-mark"
@@ -45,11 +46,11 @@ def _oneline(text: str, limit: int = 300) -> str:
 _CODE = re.compile(r"`([^`\n]+)`")
 
 
-def _codify(text: str) -> Markup:
+def _codify(text: str, background: str = "#F0F2F7") -> Markup:
     """Escape, then show `inline code` from AI bullets as code."""
-    return Markup(_CODE.sub(
-        r'<code style="background:#F0F2F7;border-radius:4px;padding:0 4px;'
-        r'font-family:Consolas,monospace;font-size:12px;">\1</code>', str(escape(text))))
+    style = f"background:{background};border-radius:4px;padding:0 4px;" \
+            "font-family:Consolas,monospace;font-size:12px;"
+    return Markup(_CODE.sub(lambda m: f'<code style="{style}">{m[1]}</code>', str(escape(text))))
 
 
 @lru_cache
@@ -78,7 +79,10 @@ def build_context(profile: Profile, window: DayWindow, projects: list[dict],
     ai_on = any("changes" in p for p in projects) or any("points" in c for c in conversations)
     active = [c for c in conversations
               if not c.get("error") and (c["points"] if "points" in c else c["threads"])]
+    th = theme(opts.template)
+    logo = opts.branding and th["logo"] and logo_bytes()
     return {
+        "th": th,
         "title": opts.title,
         "date": window.day.strftime("%A %d %B %Y"),
         "date_iso": window.day.isoformat(),
@@ -93,7 +97,7 @@ def build_context(profile: Profile, window: DayWindow, projects: list[dict],
         "stats": stats,
         "ai": ai_on,
         "branding": opts.branding,
-        "logo_src": f"cid:{LOGO_CID}" if opts.branding and logo_bytes() else "",
+        "logo_src": f"cid:{LOGO_CID}" if logo else "",
     }
 
 
@@ -105,11 +109,10 @@ def editable_text(profile: Profile, window: DayWindow, projects: list[dict],
     return re.sub(r"\n{3,}", "\n\n", text).strip() + "\n"
 
 
-_HEADING_COLORS = ("#2F7BFF", "#7C3AED", "#10B981", "#F59E0B")
 _BULLET = re.compile(r"^\s*[•\-*]\s+")
 
 
-def parse_blocks(body: str) -> list[dict]:
+def parse_blocks(body: str, colors: tuple = theme("classic")["heading_colors"]) -> list[dict]:
     """'## ' section heading, '### ' project or chat name, '• '/'- ' bullet, anything else a paragraph."""
     blocks: list[dict] = []
     sections = 0
@@ -124,7 +127,7 @@ def parse_blocks(body: str) -> list[dict]:
             blocks.append({"type": "h3", "text": line[4:].strip()})
         elif line.startswith("## ") or line.startswith("# "):
             blocks.append({"type": "h2", "text": line.lstrip("#").strip(),
-                           "color": _HEADING_COLORS[sections % len(_HEADING_COLORS)]})
+                           "color": colors[sections % len(colors)]})
             sections += 1
         elif _BULLET.match(line):
             item = _BULLET.sub("", line)
@@ -159,7 +162,7 @@ def render(profile: Profile, window: DayWindow, projects: list[dict],
     subject = subject.strip() or (profile.delivery.subject or "{title} — {date}").replace(
         "{title}", context["title"]).replace("{date}", context["date_iso"])
     if body is not None:
-        context.update(blocks=parse_blocks(body), ai=False,
+        context.update(blocks=parse_blocks(body, context["th"]["heading_colors"]), ai=False,
                        show_stats=any(context["stats"][k] for k in
                                       ("projects", "commits", "merged", "slack_messages")))
         footer = "\n\n— Sent with RabShoot\n" if context["branding"] else "\n"
@@ -174,3 +177,19 @@ def render(profile: Profile, window: DayWindow, projects: list[dict],
         branding=profile.report.branding,
         stats=context["stats"],
     )
+
+
+def template_samples(title: str, branding: bool = True) -> list[dict]:
+    """Every email template filled with made-up activity, for choosing one."""
+    day, projects, conversations = sample_data()
+    window = DayWindow.for_day(day, "UTC")
+    samples = []
+    for template_id in TEMPLATE_IDS:
+        profile = Profile(
+            slack=SlackSelection(connection_id="sample",
+                                 conversations=[ConversationRef(id="sample", name="#team")]),
+            report=ReportOptions(title=title or "Daily Report", branding=branding,
+                                 template=template_id))
+        report = render(profile, window, projects, conversations)
+        samples.append({"id": template_id, "html": report.html_for_display()})
+    return samples

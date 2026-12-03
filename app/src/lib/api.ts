@@ -1,7 +1,7 @@
 import { engineInfo } from "./platform";
 import type {
   AuthLinks, CodeProject, Connection, ConnectionType, Contact, DraftContent, DraftView, EmailProvider,
-  Health, MailThread, Profile, ProfileView, Run, RunProgress, RunResult, Settings, SlackConversation,
+  EmailTemplate, Health, MailThread, Profile, ProfileView, Run, RunProgress, RunResult, Settings, SlackConversation,
 } from "./types";
 
 let enginePromise: Promise<{ url: string; token: string }> | null = null;
@@ -110,6 +110,8 @@ export const api = {
   createProfile: (p: Partial<Profile>) => request<Profile>("POST", "/profiles", p),
   updateProfile: (p: Profile) => request<Profile>("PUT", `/profiles/${p.id}`, p),
   deleteProfile: (id: string) => request<{ ok: true }>("DELETE", `/profiles/${id}`),
+  emailTemplates: (title: string, branding: boolean) =>
+    request<EmailTemplate[]>("GET", `/email-templates?title=${encodeURIComponent(title)}&branding=${branding}`),
   preview: (id: string, day?: string) => request<RunResult>("POST", `/profiles/${id}/preview`, { day }),
   testSend: (id: string, to?: string, day?: string) => request<RunResult>("POST", `/profiles/${id}/test-send`, { to, day }),
   sendNow: (id: string, day?: string) =>

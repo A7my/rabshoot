@@ -7,6 +7,7 @@ import type { CodeSource, Profile, ScheduleMode } from "../lib/types";
 import { cn, compactDays, DAY_PRESETS, DAYS, dayIn, expandDays, msUntil, timezones } from "../lib/utils";
 import { CodeConnect, ConnectionPicker, ConnectionRow, DeleteConnectionButton, SlackConnect, useConnections } from "./connect";
 import { ConversationPicker, ProjectPicker, ThreadPicker } from "./pickers";
+import { TemplatePicker } from "./TemplatePicker";
 import { Alert, Button, Checkbox, EmailChips, Input, Label, Select, Switch, Textarea } from "./ui";
 
 export type Update = (patch: Partial<Profile>) => void;
@@ -366,6 +367,11 @@ export function ReportEditor({ profile, update }: { profile: Profile; update: Up
         <div><Label>{t("profile.language")}</Label>
           <Select value={r.language} onChange={(language) => set({ language })}
             options={(LANGUAGES.includes(r.language) ? LANGUAGES : [r.language, ...LANGUAGES]).map((l) => ({ value: l, label: l }))} /></div>
+      </div>
+      <div>
+        <Label hint={t("profile.templateHint")}>{t("profile.template")}</Label>
+        <TemplatePicker value={r.template ?? "classic"} title={r.title} branding={r.branding}
+          onChange={(template) => set({ template })} />
       </div>
       <div>
         <Label>{t("profile.sections")}</Label>
