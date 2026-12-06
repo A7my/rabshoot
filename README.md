@@ -121,6 +121,10 @@ In a report's **Report** tab, view the templates and choose one:
 | **Modern** | Light header with solid colored cards |
 | **No numbers** | Classic look without the summary numbers on top (projects, commits, merged, messages) |
 | **Blank** | No colors and no logo, simple and organized |
+| **Bold Blue** | Big blue header, numbers on a grey band, dark footer |
+| **Sunshine** | Yellow header and number buttons, centered section titles |
+| **Violet** | Purple banner, plain text, the numbers as one quiet line |
+| **Navy** | Light header, framed card, dark navy footer |
 
 <p align="center">
   <img src="docs/images/templates.png" width="860" alt="Choosing an email template">

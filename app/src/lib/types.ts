@@ -82,7 +82,7 @@ export interface ReportOptions {
   template: TemplateId;
 }
 
-export type TemplateId = "classic" | "modern" | "focus" | "blank";
+export type TemplateId = "classic" | "modern" | "focus" | "blank" | "bold" | "amber" | "purple" | "navy";
 
 export interface EmailTemplate {
   id: TemplateId;

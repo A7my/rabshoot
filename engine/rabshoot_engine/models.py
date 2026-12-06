@@ -157,7 +157,7 @@ class ReportOptions(BaseModel):
     max_items_per_section: int = 50
     sections: Sections = Field(default_factory=Sections)
     branding: bool = True
-    template: Literal["classic", "modern", "focus", "blank"] = "classic"  # see themes.py
+    template: Literal["classic", "modern", "focus", "blank", "bold", "amber", "purple", "navy"] = "classic"  # see themes.py
 
 
 class Profile(BaseModel):

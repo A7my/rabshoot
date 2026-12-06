@@ -12,6 +12,10 @@
 {% macro heading(label, color) %}
 {% if th.heading == "band" %}
 <div style="margin:28px 0 8px;padding:8px 12px;background:{{ th.stat_bg }};border-radius:8px;font-size:16px;font-weight:700;color:{{ color }};">{{ label }}</div>
+{% elif th.heading == "center" %}
+<div style="margin:30px 0 10px;text-align:center;font-size:22px;font-weight:800;color:{{ color }};" dir="auto">{{ label }}</div>
+{% elif th.heading == "plain" %}
+<div style="margin:26px 0 8px;font-size:18px;font-weight:700;color:{{ color }};" dir="auto">{{ label }}</div>
 {% elif th.heading == "rule" %}
 <div style="margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid #CCCCCC;font-size:15px;font-weight:700;color:{{ color }};text-transform:uppercase;letter-spacing:.5px;">{{ label }}</div>
 {% else %}
@@ -28,28 +32,43 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:{{ th.page_bg }};font-family:'Segoe UI',Inter,Tahoma,Arial,sans-serif;color:{{ th.text }};">
 <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;background:{{ th.page_bg }};">
-<tr><td style="padding:24px 12px;">
-<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:760px;width:100%;margin:0 auto;background:#FFFFFF;border-radius:12px;overflow:hidden;">
+<tr><td style="padding:{{ th.page_pad }};">
+<table role="presentation" cellpadding="0" cellspacing="0" style="max-width:760px;width:100%;margin:0 auto;background:#FFFFFF;border-radius:{{ th.radius }}px;overflow:hidden;{{ th.card_border }}">
 
   <tr>
-    <td bgcolor="{{ th.header_bg }}" style="background:{{ th.header_bg }};padding:22px 28px;">
+    {% if th.header == "center" %}
+    <td bgcolor="{{ th.header_bg }}" style="background:{{ th.header_bg }};padding:{{ th.header_pad }};text-align:center;">
+      {% if logo_src %}<img src="{{ logo_src }}" width="44" height="44" alt="RabShoot" style="display:inline-block;border:0;{% if th.logo_bg %}background:{{ th.logo_bg }};border-radius:12px;padding:6px;{% endif %}"><br>{% endif %}
+      <div style="font-size:{{ th.title_size }}px;font-weight:{{ th.title_weight }};line-height:1.15;color:{{ th.header_title }};margin-top:{{ 12 if logo_src else 0 }}px;" dir="auto">{{ title }}</div>
+      <div style="font-size:14px;color:{{ th.header_sub }};margin-top:8px;">{{ date }}</div>
+    </td>
+    {% else %}
+    <td bgcolor="{{ th.header_bg }}" style="background:{{ th.header_bg }};padding:{{ th.header_pad }};">
       <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;">
         <tr>
           {% if logo_src %}
           <td style="width:52px;vertical-align:middle;"><img src="{{ logo_src }}" width="44" height="44" alt="RabShoot" style="display:block;border:0;"></td>
           {% endif %}
           <td style="vertical-align:middle;">
-            <div style="font-size:21px;font-weight:700;color:{{ th.header_title }};">{{ title }}</div>
+            <div style="font-size:{{ th.title_size }}px;font-weight:{{ th.title_weight }};color:{{ th.header_title }};">{{ title }}</div>
             <div style="font-size:13px;color:{{ th.header_sub }};margin-top:2px;">{{ date }}</div>
           </td>
         </tr>
       </table>
     </td>
+    {% endif %}
   </tr>
+  {% if th.bar_height %}
   <tr><td style="height:{{ th.bar_height }}px;line-height:{{ th.bar_height }}px;font-size:0;{{ th.bar }}">&nbsp;</td></tr>
+  {% endif %}
 
-  {% if th.stats != "none" and (show_stats is not defined or show_stats) %}
-  <tr><td style="padding:22px 28px 8px;">
+  {% if th.stats == "line" and (show_stats is not defined or show_stats) %}
+  <tr><td style="padding:18px 28px 0;font-size:13px;color:{{ th.muted }};">
+    {% set n_changes = stats.changes if ai else stats.commits %}{% set n_team = stats.highlights if ai else stats.slack_messages %}
+    {{ stats.projects }} {{ "project" if stats.projects == 1 else "projects" }} updated · {{ n_changes }} {{ ("code change" if n_changes == 1 else "code changes") if ai else ("commit" if n_changes == 1 else "commits") }} · {{ stats.merged }} merged · {{ n_team }} {{ ("team highlight" if n_team == 1 else "team highlights") if ai else ("message" if n_team == 1 else "messages") }}
+  </td></tr>
+  {% elif th.stats != "none" and (show_stats is not defined or show_stats) %}
+  <tr><td style="padding:{{ th.stats_pad }};{% if th.stats_band %}background:{{ th.stats_band }};{% endif %}">
     <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;{{ 'border-collapse:collapse;' if th.stats == 'table' else 'border-collapse:separate;border-spacing:6px 0;' }}">
       <tr>
         {% for label, value in [
@@ -59,9 +78,9 @@
             ("Team highlights" if ai else "Messages", stats.highlights if ai else stats.slack_messages)] %}
         {% set color = th.stat_colors[loop.index0] %}
         {% if th.stats == "solid" %}
-        <td width="25%" bgcolor="{{ color }}" style="width:25%;background:{{ color }};border-radius:12px;padding:14px 6px;text-align:center;">
-          <div style="font-size:24px;font-weight:700;color:#FFFFFF;">{{ value }}</div>
-          <div style="font-size:12px;color:#FFFFFF;">{{ label }}</div>
+        <td width="25%" bgcolor="{{ color }}" style="width:25%;background:{{ color }};border-radius:{{ th.stat_radius }}px;padding:14px 6px;text-align:center;">
+          <div style="font-size:24px;font-weight:700;color:{{ th.stat_text }};">{{ value }}</div>
+          <div style="font-size:12px;color:{{ th.stat_text }};">{{ label }}</div>
         </td>
         {% else %}
         <td width="25%" style="width:25%;background:{{ th.stat_bg }};padding:12px 6px;text-align:center;{{ 'border:1px solid #CCCCCC;' if th.stats == 'table' else 'border-radius:8px;border-top:3px solid ' ~ color ~ ';' }}">
@@ -179,7 +198,7 @@
 
   </td></tr>
 
-  <tr><td style="padding:14px 28px;{{ th.footer }}font-size:12px;">
+  <tr><td style="padding:16px 28px;{{ th.footer }}font-size:12px;text-align:{{ th.footer_align }};{% if th.footer_italic %}font-style:italic;{% endif %}">
     Generated {{ generated_at }}{% if branding %} · Sent with <b style="color:{{ th.brand }};">RabShoot</b> — Collect • Combine • Send{% endif %}
   </td></tr>
 </table>

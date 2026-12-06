@@ -111,7 +111,7 @@ opens the right page for you. You can change everything later.
 ### Email template
 
 Open a report, go to the **Report** tab and pick an **Email template**: **Classic**, **Modern**,
-**No numbers** (hides the summary numbers on top) or **Blank** (no colors or logo). Press **View** to see
+**No numbers** (hides the summary numbers on top) or **Blank** (no colors or logo), plus the colorful **Bold Blue**, **Sunshine**, **Violet** and **Navy**. Press **View** to see
 one in full with made-up data, then **Save**. Each report keeps its own template.
 
 ## Troubleshooting

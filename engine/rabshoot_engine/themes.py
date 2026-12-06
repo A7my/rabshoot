@@ -2,7 +2,7 @@
 
 from datetime import date
 
-TEMPLATE_IDS = ("classic", "modern", "focus", "blank")
+TEMPLATE_IDS = ("classic", "modern", "focus", "blank", "bold", "amber", "purple", "navy")
 
 _CLASSIC = {
     "logo": True,
@@ -23,6 +23,11 @@ _CLASSIC = {
     "reply_line": "#D5D9E3",
     "footer": "background:#F5F7FB;border-top:1px solid #E4E7EE;color:#8A92A6;",
     "brand": "#2F7BFF",
+    # layout: header "left" | "center"; heading "bar" | "band" | "rule" | "center" | "plain"
+    "header": "left", "title_size": 21, "title_weight": 700, "header_pad": "22px 28px", "logo_bg": "",
+    "stats_band": "", "stats_pad": "22px 28px 8px", "stat_text": "#FFFFFF", "stat_radius": 12,
+    "radius": 12, "card_border": "", "page_pad": "24px 12px",
+    "footer_align": "left", "footer_italic": False,
 }
 
 _MODERN = {
@@ -60,7 +65,62 @@ _BLANK = {
     "brand": "#000000",
 }
 
-THEMES = {"classic": _CLASSIC, "modern": _MODERN, "focus": _FOCUS, "blank": _BLANK}
+# Big solid header, numbers on a grey band, dark footer.
+_BOLD = {
+    **_CLASSIC,
+    "page_bg": "#F4F4F4", "header": "center", "header_bg": "#2A3FCF", "header_title": "#FFFFFF",
+    "header_sub": "#DCE1FF", "title_size": 38, "title_weight": 800, "header_pad": "34px 28px 40px",
+    "bar_height": 0, "logo_bg": "#FFFFFF",
+    "stats": "cards", "stats_band": "#F7F7F7", "stats_pad": "24px 28px", "stat_bg": "#FFFFFF",
+    "stat_colors": ("#2A3FCF",) * 4, "heading": "bar", "heading_colors": ("#2A3FCF",) * 4,
+    "link": "#2A3FCF", "code_bg": "#EEF0FF", "reply_line": "#C9D0FF",
+    "footer": "background:#333333;color:#C8C8C8;", "footer_align": "center", "brand": "#FFFFFF",
+    "radius": 0, "page_pad": "0",
+}
+
+# Yellow header, yellow number buttons, centered section titles.
+_AMBER = {
+    **_CLASSIC,
+    "page_bg": "#F1F1F1", "header": "center", "header_bg": "#FFC83D", "header_title": "#1A1A1A",
+    "header_sub": "#4A3B00", "title_size": 26, "title_weight": 800, "header_pad": "26px 28px",
+    "bar_height": 0, "logo_bg": "#FFFFFF",
+    "stats": "solid", "stat_colors": ("#FFC83D",) * 4, "stat_text": "#1A1A1A", "stat_radius": 4,
+    "stats_pad": "22px 28px 4px",
+    "heading": "center", "heading_colors": ("#1A1A1A",) * 4, "strong": "#1A1A1A",
+    "link": "#1A1A1A", "link_decoration": "underline", "code_bg": "#FFF3CF", "reply_line": "#FFE29A",
+    "major_badge": "background:#FFC83D;color:#1A1A1A;",
+    "footer": "background:#FFFFFF;border-top:1px solid #E5E5E5;color:#555555;", "brand": "#1A1A1A",
+    "radius": 0,
+}
+
+# Deep purple banner, plain black text, the numbers as one quiet line.
+_PURPLE = {
+    **_CLASSIC,
+    "logo": False, "page_bg": "#FFFFFF", "text": "#111111", "strong": "#111111",
+    "header": "center", "header_bg": "#43187D", "header_title": "#FFFFFF", "header_sub": "#E6D8FF",
+    "title_size": 30, "title_weight": 800, "header_pad": "40px 28px", "bar_height": 0,
+    "stats": "line", "heading": "plain", "heading_colors": ("#111111",) * 4,
+    "link": "#43187D", "link_decoration": "underline", "code_bg": "#F3EEFB", "reply_line": "#D9C9F2",
+    "major_badge": "background:#EFE6FB;color:#43187D;",
+    "footer": "border-top:1px solid #E5E5E5;color:#8A8A8A;", "brand": "#43187D",
+    "radius": 0, "page_pad": "0",
+}
+
+# Light centered header, framed card, dark navy footer.
+_NAVY = {
+    **_CLASSIC,
+    "page_bg": "#FFFFFF", "strong": "#1B2437", "header": "center", "header_bg": "#F1F4F9",
+    "header_title": "#1B2437", "header_sub": "#5B667A", "title_size": 22, "title_weight": 800,
+    "header_pad": "24px 28px", "bar_height": 1, "bar": "background:#DDE3EE;",
+    "stats": "cards", "stat_bg": "#F7F9FC", "stat_colors": ("#1F3A8A",) * 4,
+    "heading": "plain", "heading_colors": ("#1B2437",) * 4,
+    "link": "#1D4ED8", "code_bg": "#EEF2F9", "reply_line": "#CBD5E5",
+    "footer": "background:#1B2437;color:#AAB4C8;", "footer_align": "center", "footer_italic": True,
+    "brand": "#7DB3FF", "radius": 8, "card_border": "border:1px solid #E3E7EF;",
+}
+
+THEMES = {"classic": _CLASSIC, "modern": _MODERN, "focus": _FOCUS, "blank": _BLANK,
+          "bold": _BOLD, "amber": _AMBER, "purple": _PURPLE, "navy": _NAVY}
 
 
 def theme(template_id: str) -> dict:

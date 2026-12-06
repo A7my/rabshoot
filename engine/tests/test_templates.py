@@ -17,9 +17,18 @@ def test_every_template_renders_the_same_content():
         assert "My Report" in page and "online payment" in page and "#team" in page
 
 
-@pytest.mark.parametrize("template_id", ["classic", "modern", "blank"])
+@pytest.mark.parametrize("template_id", ["classic", "modern", "blank", "bold", "amber", "navy"])
 def test_summary_numbers_shown(template_id):
     assert "Projects updated" in samples()[template_id]
+
+
+def test_violet_shows_numbers_as_one_line():
+    page = samples()["purple"]
+    assert "1 project updated" in page and "Projects updated" not in page
+
+
+def test_violet_has_no_logo():
+    assert "<img" not in samples()["purple"]
 
 
 def test_focus_hides_summary_numbers():
